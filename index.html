@@ -48,6 +48,7 @@
   <link rel="stylesheet" href="/styles/team.css" />
   <link rel="stylesheet" href="/styles/contact.css" />
   <link rel="stylesheet" href="/styles/footer.css" />
+  <link rel="stylesheet" href="/styles/fit.css" />
 
   <!-- JSON-LD Organization Schema -->
   <script type="application/ld+json">
@@ -221,13 +222,14 @@
           <p class="work__tagline reveal"><span class="accent">Ensuring trust in every drop.</span></p>
         </div>
         <p class="section__desc reveal">
-          Millions of people in rural India drink from overhead tanks and borewells, where manual chlorination either under-doses or over-doses and nobody sees the problem until people fall ill. Aqua Insight puts a solar-powered sensor kit on every tank, doses chlorine automatically, and gives owners, operators and authorities one live picture of water they can trust.
+          Rural overhead tanks are still chlorinated by hand, so water can turn unsafe without anyone noticing. Aqua Insight adds a solar sensor kit and automatic dosing to every tank, and one live view for owners, operators and authorities.
         </p>
       </header>
 
       <div class="work__grid container">
         <!-- Live product mock-up -->
         <div class="work__device reveal" aria-label="Aqua Insight mobile app preview">
+          <div class="device-frame">
           <div class="device">
             <div class="device__notch"></div>
             <div class="device__screen" id="aqua-demo">
@@ -293,34 +295,35 @@
               </div>
             </div>
           </div>
+          </div>
           <p class="work__device-note mono">Live demo data · Android &amp; iOS app</p>
         </div>
 
         <!-- Feature list -->
-        <div class="work__features reveal-stagger">
+        <div class="work__features swipe-row reveal-stagger">
           <article class="feature">
             <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M8 14h2l1-2 2 4 1-2h2"/></svg></span>
-            <div><h3>Real-time water quality</h3><p>Free chlorine, pH, TDS, turbidity and tank level, streamed from every tank and checked against drinking-water limits as it arrives.</p></div>
+            <div><h3>Real-time water quality</h3><p>Chlorine, pH, TDS, turbidity and level, checked against safe limits as they arrive.</p></div>
           </article>
           <article class="feature">
             <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 14h9"/></svg></span>
-            <div><h3>Closed-loop chlorine dosing</h3><p>When residual chlorine drops, the cloud sends a dose command straight back to the tank. Operators can switch to manual and dose on demand.</p></div>
+            <div><h3>Closed-loop chlorine dosing</h3><p>Low chlorine triggers a dose command straight back to the tank.</p></div>
           </article>
           <article class="feature">
             <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg></span>
-            <div><h3>Predictive alerts</h3><p>Trend analysis warns before a limit is crossed, so a low-chlorine tank gets attention hours before it becomes unsafe.</p></div>
+            <div><h3>Predictive alerts</h3><p>Trends warn hours before a limit is crossed.</p></div>
           </article>
           <article class="feature">
             <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
-            <div><h3>One score: Water Quality Index</h3><p>A 0–100 score for every tank, village and district that anyone can read at a glance, from a resident to a district officer.</p></div>
+            <div><h3>Water Quality Index</h3><p>A 0–100 score for every tank, village and district.</p></div>
           </article>
           <article class="feature">
             <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span>
-            <div><h3>Compliance, ready to share</h3><p>IS&nbsp;10500 compliance by village, incidents and response times, exported as a PDF report for audits and review meetings.</p></div>
+            <div><h3>Compliance reports</h3><p>IS&nbsp;10500 reports by village, exported as PDF.</p></div>
           </article>
           <article class="feature">
             <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c2.8.3 5 2.5 5 5.5"/></svg></span>
-            <div><h3>Built for everyone on the chain</h3><p>Owners, field operators and district authorities each see what they need, and residents get a plain-language “Is the water safe?” card.</p></div>
+            <div><h3>Built for every role</h3><p>Owners, operators and authorities, plus a “Is the water safe?” card for residents.</p></div>
           </article>
         </div>
       </div>
@@ -340,7 +343,7 @@
         <p class="mono section__eyebrow">02 / HOW IT WORKS</p>
         <h2 class="section__title reveal-lines">From sensor to decision, in one loop.</h2>
         <p class="section__desc reveal">
-          Every reading travels the same hardened path: measured at the tank, secured in flight, checked in the cloud, and acted on, either by people through the app or by the tank itself through the doser.
+          Measured at the tank, secured in flight, checked in the cloud, then acted on by people through the app or by the tank itself through the doser.
         </p>
       </header>
 
@@ -364,32 +367,32 @@
           <li class="step">
             <span class="step__num mono">01</span>
             <h3>Sense</h3>
-            <p>Solar ESP32 kit on the tank: chlorine, pH, TDS, turbidity, level, and a chlorine doser.</p>
+            <p>Solar ESP32 kit with five sensors and a chlorine doser.</p>
           </li>
           <li class="step">
             <span class="step__num mono">02</span>
             <h3>Connect</h3>
-            <p>MQTT over TLS into AWS IoT Core, with a certificate for each device.</p>
+            <p>MQTT over TLS to AWS IoT Core, one certificate per device.</p>
           </li>
           <li class="step">
             <span class="step__num mono">03</span>
             <h3>Buffer</h3>
-            <p>IoT rules route every message into a durable queue, so no reading is lost.</p>
+            <p>A durable queue, so no reading is lost.</p>
           </li>
           <li class="step">
             <span class="step__num mono">04</span>
             <h3>Process</h3>
-            <p>Containers validate, store and evaluate each reading against safe limits.</p>
+            <p>Containers validate each reading against safe limits.</p>
           </li>
           <li class="step">
             <span class="step__num mono">05</span>
             <h3>Remember</h3>
-            <p>A time-series database keeps every tank's history for trends and audits.</p>
+            <p>Time-series history for trends and audits.</p>
           </li>
           <li class="step">
             <span class="step__num mono">06</span>
             <h3>Act</h3>
-            <p>Alerts, the mobile app, and reports, plus a dose command back to the tank.</p>
+            <p>Alerts, app and reports, plus a dose back to the tank.</p>
           </li>
         </ol>
         <p class="pipeline__legend mono"><i></i> Telemetry &nbsp;&nbsp; <i class="is-loop"></i> Closed-loop dosing command</p>
@@ -402,21 +405,21 @@
         <p class="mono section__eyebrow">03 / DOMAINS</p>
         <h2 class="section__title reveal-lines">Water. Air. Land.</h2>
         <p class="section__desc reveal">
-          One engineering approach, three resource systems. The same sensing, cloud and autonomy stack that runs Aqua Insight carries over to the air we breathe and the land we work.
+          One engineering approach, three resource systems: the stack behind Aqua Insight carries over to air and land.
         </p>
       </header>
 
-      <div class="domains__grid container reveal-stagger">
+      <div class="domains__grid container swipe-row reveal-stagger">
         <article class="realm" data-tilt>
           <span class="realm__letter" aria-hidden="true">W</span>
           <p class="realm__name mono">WATER</p>
           <div class="realm__system">
             <h3>Aqua Insight <span class="tag tag--live">Flagship</span></h3>
-            <p>Drinking-water intelligence for overhead tanks and local distribution: live quality, automatic chlorination, compliance.</p>
+            <p>Live quality, automatic chlorination and compliance for drinking-water tanks.</p>
           </div>
           <div class="realm__system">
             <h3>Marine Observation</h3>
-            <p>Autonomous surface vessels that sample lakes, rivers and coastal waters for TDS, pH and turbidity where fixed sensors can't go.</p>
+            <p>Autonomous vessels sampling lakes, rivers and coasts where fixed sensors can't go.</p>
           </div>
         </article>
 
@@ -425,11 +428,11 @@
           <p class="realm__name mono">AIR</p>
           <div class="realm__system">
             <h3>Industrial Emission Monitoring</h3>
-            <p>Sensor networks around industrial sites and corridors measuring gases, particulates and carbon indicators.</p>
+            <p>Sensor networks measuring gases, particulates and carbon around industrial sites.</p>
           </div>
           <ul class="realm__list">
             <li>Boundary and zone assessment</li>
-            <li>Trend analytics for compliance and community health</li>
+            <li>Compliance and community-health trends</li>
             <li>Reporting and APIs for regulators</li>
           </ul>
         </article>
@@ -439,11 +442,11 @@
           <p class="realm__name mono">LAND</p>
           <div class="realm__system">
             <h3>Fleet &amp; Cloud</h3>
-            <p>An integration layer that connects ROS and ROS&nbsp;2 robots to the cloud, from a single unit to a coordinated fleet.</p>
+            <p>Connecting ROS and ROS&nbsp;2 robots to the cloud, from one unit to a fleet.</p>
           </div>
           <ul class="realm__list">
             <li>Telemetry, logging and health monitoring</li>
-            <li>Bridges between ROS topics and cloud services</li>
+            <li>ROS topic to cloud bridges</li>
             <li>Remote operations and digital-twin analysis</li>
           </ul>
         </article>
@@ -456,7 +459,7 @@
         <header class="stack__intro">
           <p class="mono section__eyebrow">04 / CAPABILITIES</p>
           <h2 class="section__title reveal-lines">Full stack, from silicon to dashboard.</h2>
-          <p class="section__desc reveal">We design and run every layer ourselves, so the system behaves as one product, not five vendors stitched together.</p>
+          <p class="section__desc reveal">We build and run every layer ourselves, so the system behaves as one product.</p>
         </header>
 
         <ol class="stack__layers reveal-stagger">
@@ -464,7 +467,7 @@
             <span class="layer__num mono">L1</span>
             <div class="layer__body">
               <h3>Hardware &amp; firmware</h3>
-              <p>Sensor kits, solar power, actuation and calibration, built for remote sites with unreliable power.</p>
+              <p>Sensor kits, solar power and actuation for remote sites.</p>
               <p class="layer__tags mono">ESP32 · Sensors · Solar · Dosing</p>
             </div>
           </li>
@@ -472,7 +475,7 @@
             <span class="layer__num mono">L2</span>
             <div class="layer__body">
               <h3>IoT &amp; connectivity</h3>
-              <p>Secure device identity, MQTT messaging and commands that travel back to the field.</p>
+              <p>Secure device identity and commands back to the field.</p>
               <p class="layer__tags mono">MQTT · AWS IoT Core · X.509</p>
             </div>
           </li>
@@ -480,7 +483,7 @@
             <span class="layer__num mono">L3</span>
             <div class="layer__body">
               <h3>Cloud &amp; data</h3>
-              <p>Event pipelines, containers and time-series storage that scale from one tank to thousands.</p>
+              <p>Pipelines and time-series storage from one tank to thousands.</p>
               <p class="layer__tags mono">SQS · ECS · InfluxDB · IaC</p>
             </div>
           </li>
@@ -488,7 +491,7 @@
             <span class="layer__num mono">L4</span>
             <div class="layer__body">
               <h3>Apps &amp; intelligence</h3>
-              <p>Mobile apps and dashboards with indices, predictions and an AI assistant that explains what the data means.</p>
+              <p>Apps and dashboards with predictions and an AI assistant.</p>
               <p class="layer__tags mono">Flutter · Analytics · AI</p>
             </div>
           </li>
@@ -496,7 +499,7 @@
             <span class="layer__num mono">L5</span>
             <div class="layer__body">
               <h3>Robotics &amp; autonomy</h3>
-              <p>Autonomous vehicles and robot fleets that collect data where fixed infrastructure can't reach.</p>
+              <p>Autonomous vehicles and fleets where infrastructure can't reach.</p>
               <p class="layer__tags mono">ROS · ROS 2 · Edge compute</p>
             </div>
           </li>
@@ -504,7 +507,7 @@
             <span class="layer__num mono">L6</span>
             <div class="layer__body">
               <h3>Security &amp; compliance</h3>
-              <p>Privacy by design, encrypted end to end, with audit trails that meet Indian regulation.</p>
+              <p>Privacy by design and audit trails for Indian regulation.</p>
               <p class="layer__tags mono">DPDP Act · CERT-In · OWASP</p>
             </div>
           </li>
@@ -565,7 +568,7 @@
           <p class="mono section__eyebrow">06 / CONTACT</p>
           <h2 class="contact__title reveal-lines">Let's build what the planet needs.</h2>
           <p class="contact__body">
-            Tell us about your water, air or land problem. We'll come back with honest, practical engineering thinking, not a sales pitch.
+            Tell us about your water, air or land problem. We'll reply with honest engineering thinking, not a sales pitch.
           </p>
 
           <ul class="contact__paths">
@@ -598,7 +601,7 @@
           </fieldset>
           <div class="field">
             <label for="message">Message</label>
-            <textarea id="message" name="message" rows="4" required></textarea>
+            <textarea id="message" name="message" rows="3" required></textarea>
           </div>
 
           <!-- Honeypot -->

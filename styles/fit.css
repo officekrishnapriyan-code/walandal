@@ -1,0 +1,213 @@
+/* =====================================================================
+   FIT: every section is one screen tall and scales with the device.
+   Sizes use svh (small viewport height) as well as vw, so content
+   shrinks on short laptops and phones instead of overflowing.
+   Loaded last; overrides the section stylesheets.
+   ===================================================================== */
+:root {
+  --nav-h: 76px;
+  --fit-pad-top: calc(var(--nav-h) + clamp(8px, 2.5svh, 32px));
+  --fit-pad-bottom: clamp(16px, 3.5svh, 44px);
+}
+@media (max-width: 840px) { :root { --nav-h: 64px; } }
+
+html { scroll-padding-top: 0; }
+
+/* ---- One screen per section ---------------------------------------- */
+.section {
+  min-height: 100svh;
+  padding: var(--fit-pad-top) 0 var(--fit-pad-bottom);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.section__header { margin-bottom: clamp(14px, 3.2svh, 44px); }
+.section__eyebrow { margin-bottom: clamp(8px, 1.4svh, 18px); }
+.section__title {
+  font-size: clamp(1.75rem, min(5vw, 6.6svh), 4rem);
+  margin-bottom: clamp(6px, 1.6svh, 22px);
+}
+.section__desc { font-size: clamp(0.9rem, min(1.25vw, 2.1svh), 1.15rem); line-height: 1.5; }
+
+/* Manifesto + marquee together fill exactly one screen. */
+.manifesto__pin { min-height: calc(100svh - 68px); padding: var(--fit-pad-top) 0 var(--fit-pad-bottom); }
+.manifesto__statement { font-size: clamp(1.6rem, min(4.6vw, 6svh), 4rem); }
+
+/* ---- Work · Aqua Insight -------------------------------------------- */
+.work__tagline { font-size: clamp(1.15rem, min(2.6vw, 3.4svh), 2.1rem); margin: 0; }
+.work__grid { grid-template-columns: auto 1fr; gap: clamp(24px, 5vw, 88px); }
+
+/* The phone is designed at 360×740 and scaled to the screen by fit.js. */
+.work__device { gap: clamp(6px, 1.2svh, 16px); }
+.device-frame { width: calc(360px * var(--device-scale, 1)); height: calc(740px * var(--device-scale, 1)); }
+.device-frame .device {
+  width: 360px; height: 740px; aspect-ratio: auto;
+  transform-origin: top left;
+  transform: scale(var(--device-scale, 1)) perspective(1400px) rotateY(-8deg) rotateX(4deg);
+}
+.work__device:hover .device-frame .device { transform: scale(var(--device-scale, 1)); }
+
+.work__features { gap: clamp(8px, 1.4svh, 14px); }
+.feature { padding: clamp(12px, 2svh, 22px); gap: 14px; }
+.feature__icon { width: 36px; height: 36px; border-radius: 10px; }
+.feature h3 { font-size: clamp(0.92rem, 2svh, 1.02rem); margin-bottom: 4px; }
+.feature p { font-size: clamp(0.8rem, 1.7svh, 0.9rem); line-height: 1.45; }
+.work__chips { display: none; }
+
+/* ---- Platform ------------------------------------------------------- */
+.step { padding: clamp(34px, 5svh, 44px) 16px clamp(24px, 3.5svh, 34px); }
+.step h3 { font-size: clamp(1rem, 2.2svh, 1.15rem); }
+.step p { font-size: clamp(0.8rem, 1.75svh, 0.86rem); }
+.pipeline__legend { margin-top: clamp(10px, 2svh, 28px); }
+
+/* ---- Domains -------------------------------------------------------- */
+.realm { min-height: 0; padding: clamp(20px, 3.4svh, 36px) clamp(20px, 2.4vw, 30px); gap: clamp(10px, 2svh, 22px); }
+.realm__letter { font-size: clamp(8rem, 20svh, 15rem); bottom: -6svh; }
+.realm__system h3 { font-size: clamp(1.1rem, 2.6svh, 1.35rem); margin-bottom: 4px; }
+.realm__system p, .realm__list li { font-size: clamp(0.82rem, 1.8svh, 0.95rem); }
+.realm__list { gap: 4px; }
+
+/* ---- Capabilities --------------------------------------------------- */
+.stack { grid-template-columns: minmax(260px, 0.8fr) 1.2fr; align-items: center; }
+.stack__intro { position: static; }
+.stack__layers { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1.4svh, 12px); }
+.layer { padding: clamp(12px, 2.2svh, 22px); gap: 14px; flex-direction: column; }
+.layer:hover { transform: translateY(-4px); }
+.layer__num { width: 34px; height: 34px; border-radius: 10px; font-size: 0.7rem; }
+.layer__body h3 { font-size: clamp(0.95rem, 2.1svh, 1.1rem); margin-bottom: 4px; }
+.layer__body p { font-size: clamp(0.8rem, 1.75svh, 0.9rem); }
+.layer__tags { margin-top: 6px; }
+.standards { margin-top: clamp(16px, 3.5svh, 56px); padding-top: clamp(12px, 2.4svh, 32px); gap: 18px; }
+.standards li { padding: clamp(8px, 1.4svh, 14px) 14px; min-width: 0; }
+
+/* ---- Team ----------------------------------------------------------- */
+.team__visual { max-width: min(400px, 46svh); }
+.team__name { font-size: clamp(1.9rem, min(4.6vw, 6.4svh), 4rem); }
+.team__role { margin: clamp(6px, 1.4svh, 14px) 0 clamp(10px, 2svh, 22px); }
+.team__bio { font-size: clamp(0.86rem, 1.9svh, 1.02rem); line-height: 1.55; }
+.team__quote { margin-top: clamp(12px, 2.6svh, 28px); font-size: clamp(1.15rem, min(2.4vw, 3.2svh), 1.9rem); }
+.team__awards { margin-top: clamp(14px, 3svh, 36px); }
+.team__awards ul { gap: 8px; }
+.team__awards li { padding: clamp(8px, 1.4svh, 14px) 14px; }
+
+/* ---- Contact -------------------------------------------------------- */
+.contact__panel { align-items: center; }
+.contact__title { font-size: clamp(1.8rem, min(4.6vw, 6.4svh), 4rem); margin-bottom: clamp(10px, 2svh, 22px); }
+.contact__body { margin-bottom: clamp(14px, 3svh, 36px); }
+.contact__paths li { padding: clamp(10px, 1.8svh, 20px) 0; }
+.contact__form { gap: clamp(10px, 1.8svh, 20px); padding: clamp(20px, 3.6svh, 44px); }
+.field input[type="text"], .field input[type="email"], .field textarea { padding: clamp(9px, 1.4svh, 13px) 14px; }
+.field textarea { min-height: clamp(64px, 11svh, 120px); }
+
+/* =====================================================================
+   Phones and small tablets
+   ===================================================================== */
+@media (max-width: 760px) {
+  /* Horizontal swipe rows */
+  .swipe-row {
+    display: flex !important;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+    -webkit-overflow-scrolling: touch;
+  }
+  .swipe-row::-webkit-scrollbar { display: none; }
+
+  .work__header { grid-template-columns: 1fr; gap: 10px; }
+  .work__grid { grid-template-columns: 1fr; gap: clamp(10px, 2svh, 20px); }
+  .work__features { grid-template-columns: none; }
+  .work__features .feature { flex: 0 0 82%; scroll-snap-align: start; }
+
+  .pipeline__steps { grid-template-columns: 1fr 1fr; padding: 0; border: 0; gap: 8px; }
+  .step { padding: 30px 12px 22px; }
+  .step::before { top: 12px; left: 12px; width: 10px; height: 10px; }
+  .step__num { bottom: 8px; right: 12px; }
+  .pipeline__legend { display: none; }
+
+  .domains__grid .realm { flex: 0 0 86%; scroll-snap-align: start; }
+  .realm__letter { font-size: 9rem; }
+
+  .stack { grid-template-columns: 1fr; gap: clamp(12px, 2.4svh, 24px); }
+  .layer { padding: 12px; gap: 8px; }
+  .layer__body p { display: none; }
+  .layer__num { width: 28px; height: 28px; }
+  .standards { flex-direction: column; align-items: stretch; gap: 8px; }
+  .standards ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+  .standards ul::-webkit-scrollbar { display: none; }
+  .standards li { flex: 0 0 auto; }
+
+  .team__card { grid-template-columns: 1fr; gap: 10px; }
+  .team__visual { max-width: min(120px, 15svh); margin: 0; }
+  .team__awards ul { display: flex; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+  .team__awards ul::-webkit-scrollbar { display: none; }
+  .team__awards li { flex: 0 0 auto; }
+
+  .contact__panel { grid-template-columns: 1fr; gap: clamp(12px, 2.4svh, 24px); }
+  .contact__paths { display: none; }
+  .field-row { grid-template-columns: 1fr 1fr; gap: 10px; }
+}
+
+/* Short screens (landscape phones, small laptops): tighten further. */
+@media (max-height: 700px) {
+  .feature p, .realm__list, .team__awards { display: none; }
+}
+
+/* ---- Fine-tuning from measurements ---------------------------------- */
+/* Manifesto + marquee share exactly one screen. */
+.manifesto { height: 100svh; display: flex; flex-direction: column; }
+.manifesto__pin { flex: 1; min-height: 0; }
+
+/* Tablets / small laptops: features read better in one column. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .feature p, .layer__body p { display: none; }
+}
+
+@media (max-width: 760px) {
+  /* The domains row is already a full-width container. */
+  .domains__grid.swipe-row { margin-inline: 0; }
+  .contact__title { font-size: clamp(1.6rem, 7.5vw, 2.2rem); }
+  .work__device-note { display: none; }
+  .work .section__header { margin-bottom: 10px; }
+  .contact__body { font-size: 0.9rem; margin-bottom: 0; }
+  .contact__form { gap: 10px; padding: 16px; }
+  .field-row { gap: 8px; }
+  .field--choice span { padding: 7px 12px; font-size: 0.82rem; }
+  .btn--full { padding: 13px 22px; }
+}
+@media (max-width: 760px) and (max-height: 780px) {
+  #platform .section__desc, .contact__body { display: none; }
+  .field label, .field legend { font-size: 0.6rem; }
+}
+
+/* Single-column grids must not grow to fit their swipe rows. */
+@media (max-width: 760px) {
+  .work__grid, .stack, .team__card, .contact__panel, .work__header { grid-template-columns: minmax(0, 1fr); }
+  .team__text, .stack__intro, .standards, .work__device, .work__features { min-width: 0; }
+}
+/* The scaled phone keeps its layout box inside the frame. */
+.device-frame { position: relative; }
+.device-frame .device { position: absolute; top: 0; left: 0; }
+@media (max-width: 760px) {
+  .standards, .standards ul { min-width: 0; max-width: 100%; }
+  .standards ul { width: auto; margin-inline: 0; padding-inline: 0; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .work__header { grid-template-columns: 1fr; gap: 8px; }
+  .work .section__desc { max-width: 70ch; }
+}
+/* Portrait tablets: keep side-by-side layouts instead of tall stacks. */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .domains__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .realm { padding: 18px; }
+  .realm__letter { font-size: 8rem; }
+  .team__visual { max-width: 200px; }
+  .contact__paths { display: none; }
+}
+@media (min-width: 761px) and (max-height: 760px) {
+  .layer__body p { display: none; }
+}
+.work__device-note { margin-top: clamp(10px, 2svh, 22px); }

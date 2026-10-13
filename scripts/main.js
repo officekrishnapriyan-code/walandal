@@ -6,6 +6,7 @@ import { initHeroWebGL } from './hero-webgl.js';
 import { initReveals } from './reveals.js';
 import { initCounters } from './counters.js';
 import { initAquaDemo } from './aqua-demo.js';
+import { initFit } from './fit.js';
 import { initTilt } from './tilt.js';
 import { initMarquee } from './marquee.js';
 import { initForm } from './form.js';
@@ -16,6 +17,9 @@ onReady(async () => {
 
   // Smooth scroll FIRST — must be running before ScrollTrigger registers
   initLenis();
+
+  // Size the phone mock-up to the screen before anything animates.
+  initFit();
 
   // Sync DOM-only behaviour
   initNav();
